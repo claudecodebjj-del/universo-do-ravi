@@ -32,7 +32,8 @@
     var k = el.getAttribute('data-link'), v = R[k];
     if (k === 'emailSuporte' && v) { el.href = 'mailto:' + v; if (!el.textContent.trim()) el.textContent = v; return; }
     if (k === 'whatsapp') { el.href = linkZap(el.getAttribute('data-msg')); el.target = '_blank'; el.rel = 'noopener'; return; }
-    if (v) el.href = v;
+    if (!v || /SEU-/.test(v)) { if (k !== 'checkoutCurso' && k !== 'checkoutUpsell' && k !== 'checkoutDownsell') el.style.display = 'none'; return; }
+    el.href = v;
   });
 
   /* ---------- nav sólida + CTA fixo ---------- */
