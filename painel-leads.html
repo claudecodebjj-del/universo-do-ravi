@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de leads — Universo do Ravi</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Painel de leads — Universo do Ravi"><meta property="og:description" content=""><meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#0E1030">
+<link rel="preload" href="bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+<!-- Pixel da Meta / TikTok: cole aqui -->
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><symbol id="ravi" viewBox="0 0 100 120">
+<path d="M12 120 Q12 80 50 77 Q88 80 88 120 Z" fill="#3FB8F0"/><path d="M30 84 Q50 98 70 84 Q62 78 50 78 Q38 78 30 84 Z" fill="#2593C9"/>
+<path d="M44 96 L44 110 M56 96 L56 110" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="43" y="66" width="14" height="14" rx="4" fill="#C98C5E"/>
+<circle cx="50" cy="48" r="24" fill="#E3A878"/><ellipse cx="26.5" cy="51" rx="4" ry="6" fill="#D99A6C"/><ellipse cx="73.5" cy="51" rx="4" ry="6" fill="#D99A6C"/>
+<path d="M25 46 Q22 20 47 19 Q62 14 72 25 Q80 33 75 46 L69 36 L62 40 L56 31 L48 38 L40 31 L33 40 Z" fill="#2A1E1A"/>
+<ellipse cx="41" cy="51" rx="5" ry="6" fill="#fff"/><ellipse cx="59" cy="51" rx="5" ry="6" fill="#fff"/><circle cx="42" cy="52" r="3" fill="#1A1A2E"/><circle cx="60" cy="52" r="3" fill="#1A1A2E"/>
+<circle cx="43" cy="50.8" r="1" fill="#fff"/><circle cx="61" cy="50.8" r="1" fill="#fff"/>
+<path d="M35 42 Q41 39 46 42 M54 42 Q59 39 65 42" stroke="#2A1E1A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M45 62 Q50 65 55 62" stroke="#8A4B2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</symbol></svg>
+<style>
+.pn{padding:2rem 0 4rem}.pn .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.filtros{display:flex;gap:.5rem;flex-wrap:wrap}.filtros button{border:0;border-radius:999px;padding:.5rem 1rem;background:rgba(255,255,255,.08);color:var(--papel);font-family:var(--f-d);font-weight:700;cursor:pointer}
+.filtros button.on{background:var(--leg);color:var(--tinta)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}.kpis div{background:rgba(255,255,255,.05);border-radius:16px;padding:1.1rem}.kpis b{display:block;font-family:var(--f-d);font-size:2rem;color:var(--leg)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.75rem .6rem;border-bottom:1px solid var(--linha);vertical-align:middle}th{font-family:var(--f-d);color:var(--nevoa-2);font-size:.8rem}
+.st{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.1)}.st.comprou{background:var(--verde);color:#06351C}.st.clicou_comprar{background:var(--leg);color:var(--tinta)}.st.aula_gratis{background:var(--ceu);color:var(--tinta)}
+.acoes-l{display:flex;gap:.4rem;flex-wrap:wrap}.acoes-l a{font-size:.78rem;padding:.35rem .7rem;border-radius:999px;background:#25D366;color:#06351C;text-decoration:none;font-weight:700}
+.chave{display:flex;gap:.5rem}.chave input{padding:.6rem .8rem;border-radius:10px;border:0;font:inherit;min-width:220px}
+@media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}table{font-size:.8rem}.esc{display:none}}
+</style>
+<header class="topo-simples"><div class="wrap"><a class="marca" href="index.html"><span class="selo-r"><svg viewBox="0 0 100 120" width="34" style="margin-top:8px"><use href="#ravi"/></svg></span>Universo do Ravi</a></div></header>
+<main class="wrap pn">
+ <div class="top"><h1 style="font-size:2rem;margin:0">Painel de leads</h1>
+  <form class="chave" id="fk"><input id="k" type="password" placeholder="Chave do painel" autocomplete="off"><button class="btn btn--sm">Carregar</button></form></div>
+ <div class="kpis"><div><b id="k1">0</b>leads</div><div><b id="k2">0</b>clicaram em comprar</div><div><b id="k3">0</b>compraram</div><div><b id="k4">0%</b>conversão</div></div>
+ <div class="filtros" id="fil"><button class="on" data-f="">Todos</button><button data-f="aula_gratis">Aula grátis</button><button data-f="clicou_comprar">Clicou em comprar</button><button data-f="comprou">Compraram</button></div>
+ <div style="overflow:auto;margin-top:1rem"><table><thead><tr><th>Data</th><th>Nome</th><th class="esc">E-mail</th><th>WhatsApp</th><th>Etapa</th><th>Mensagem pronta</th></tr></thead><tbody id="tb"><tr><td colspan="6">Digite a chave e clique em Carregar.</td></tr></tbody></table></div>
+ <p style="color:var(--nevoa-2);font-size:.85rem;margin-top:1.5rem">Os dados vêm da sua planilha do Google (veja funil/LEADS-GOOGLE-SHEETS.md). Sem planilha configurada, aparecem só os leads salvos neste navegador.</p>
+</main>
+<script>
+(function(){
+ const $=s=>document.querySelector(s); let dados=[], filtro='';
+ const MSG={
+  aula_gratis:n=>`Oi ${n}! Aqui é o Victor, do Universo do Ravi. Vi que você pegou a aula gratuita. Conseguiu assistir? Me conta qual história você quer transformar em série que eu te dou uma ideia de gancho.`,
+  clicou_comprar:n=>`Oi ${n}! Aqui é o Victor, do Universo do Ravi. Vi que você começou a inscrição e não finalizou. Ficou alguma dúvida? Posso te ajudar por aqui mesmo.`,
+  comprou:n=>`Oi ${n}! Bem-vindo ao Universo do Ravi! 🎬 O acesso chega no seu e-mail pela Hotmart. Comece pela aula 1 hoje. Qualquer dúvida, é só me chamar aqui.`,
+  chamou_whatsapp:n=>`Oi ${n}! Aqui é o Victor. Recebi seu contato sobre o Universo do Ravi. Qual a sua dúvida?`};
+ function zap(w,m){const n=String(w||'').replace(/\D/g,''); return 'https://wa.me/'+(n.startsWith('55')?n:'55'+n)+'?text='+encodeURIComponent(m);}
+ function render(){
+  const L=dados.filter(d=>!filtro||d.etapa===filtro);
+  const pessoas=new Set(dados.map(d=>d.email||d.whatsapp)); const cl=new Set(dados.filter(d=>d.etapa==='clicou_comprar').map(d=>d.email)); const co=new Set(dados.filter(d=>d.etapa==='comprou').map(d=>d.email));
+  $('#k1').textContent=pessoas.size; $('#k2').textContent=cl.size; $('#k3').textContent=co.size; $('#k4').textContent=pessoas.size?Math.round(co.size/pessoas.size*100)+'%':'0%';
+  $('#tb').innerHTML=L.length?L.slice().reverse().map(d=>{const n=(d.nome||'').split(' ')[0]||'tudo bem'; const m=(MSG[d.etapa]||MSG.chamou_whatsapp)(n);
+   return `<tr><td>${(d.data||'').slice(0,16).replace('T',' ')}</td><td>${d.nome||''}</td><td class="esc">${d.email||''}</td><td>${d.whatsapp||''}</td><td><span class="st ${d.etapa}">${(d.etapa||'').replace('_',' ')}</span></td><td class="acoes-l">${d.whatsapp?`<a href="${zap(d.whatsapp,m)}" target="_blank" rel="noopener">Enviar no WhatsApp</a>`:''}</td></tr>`}).join(''):'<tr><td colspan="6">Nenhum lead ainda.</td></tr>';
+ }
+ async function carregar(){
+  const k=$('#k').value.trim(); try{localStorage.setItem('ravi_chave',k)}catch(e){}
+  if(window.RAVI&&RAVI.endpointLeads&&k){ try{ const r=await fetch(RAVI.endpointLeads+'?chave='+encodeURIComponent(k)); const j=await r.json(); if(j.erro){$('#tb').innerHTML='<tr><td colspan="6">'+j.erro+'</td></tr>';return;} dados=j.leads||[]; }catch(e){ $('#tb').innerHTML='<tr><td colspan="6">Não consegui ler a planilha. Confira o endereço em config.js e a chave.</td></tr>'; return; } }
+  else { try{dados=JSON.parse(localStorage.getItem('ravi_leads')||'[]')}catch(e){dados=[]} }
+  render();
+ }
+ $('#fk').onsubmit=e=>{e.preventDefault();carregar()};
+ document.querySelectorAll('#fil button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fil button').forEach(x=>x.classList.remove('on'));b.classList.add('on');filtro=b.dataset.f;render();});
+ try{$('#k').value=localStorage.getItem('ravi_chave')||''}catch(e){}
+ carregar();
+})();
+</script>
+</body></html>
