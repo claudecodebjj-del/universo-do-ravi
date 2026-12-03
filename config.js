@@ -7,12 +7,13 @@ window.RAVI = {
 
   // ---- Hotmart
   checkoutCurso:    "https://pay.hotmart.com/O108729806V",      // checkout do curso (com order bump configurado na Hotmart)
-  checkoutUpsell:   "https://pay.hotmart.com/G108729857J",     // Revisão dos 3 pilotos
-  checkoutDownsell: "https://pay.hotmart.com/Y108729875B",   // Revisão de 1 episódio
+  checkoutUpsell:   "https://pay.hotmart.com/F108785030N",     // Ravi Monetiza (R$ 97)
+  checkoutDownsell: "https://pay.hotmart.com/T108784992W",   // E-book Ravi Monetiza (R$ 47)
+  // Revisões (vendidas pelo WhatsApp): 3 pilotos https://pay.hotmart.com/G108729857J · 1 episódio https://pay.hotmart.com/Y108729875B
 
   // ---- WhatsApp (só números, com 55 + DDD). Ex.: 5567999999999
   whatsapp: "5567992280410",
-  grupoAlunos: "https://chat.whatsapp.com/SEU-GRUPO-ALUNOS",
+  grupoAlunos: "https://chat.whatsapp.com/HMRB38w3kbsJYWqEthjuEq",
 
   // ---- Captação de leads: cole a URL do Apps Script (veja funil/LEADS-GOOGLE-SHEETS.md)
   endpointLeads: "https://script.google.com/macros/s/AKfycbwe8e56s_odPiewkbEEybgRT9z--CQaK1SJgIh2i6zKwBeTNODg-AfU1JeIatLZKXzx/exec",
