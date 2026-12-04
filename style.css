@@ -417,3 +417,5 @@ p{margin:0 0 1em;max-width:62ch}
   .hero .intro,.hero .acoes,.hero .nota,.preco-hero,.palco{opacity:1}
   .cena.c1{opacity:1}
 }
+
+html,body{overflow-x:hidden;overflow-x:clip}
