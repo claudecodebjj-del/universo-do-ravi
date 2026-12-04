@@ -6,7 +6,7 @@ window.RAVI = {
   // Dica: use ?src=tiktok, ?src=insta ou ?src=youtube no fim do link de cada rede para saber de onde vêm as vendas.
 
   // ---- Hotmart
-  checkoutCurso:    "https://pay.hotmart.com/O108729806V",      // checkout do curso (com order bump configurado na Hotmart)
+  checkoutCurso:    "https://pay.hotmart.com/O108729806V?checkoutMode=10",      // checkout do curso (com order bump configurado na Hotmart)
   checkoutUpsell:   "https://pay.hotmart.com/F108785030N",     // Ravi Monetiza (R$ 97)
   checkoutDownsell: "https://pay.hotmart.com/T108784992W",   // E-book Ravi Monetiza (R$ 47)
   // Revisões (vendidas pelo WhatsApp): 3 pilotos https://pay.hotmart.com/G108729857J · 1 episódio https://pay.hotmart.com/Y108729875B
