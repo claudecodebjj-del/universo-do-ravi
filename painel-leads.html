@@ -13,6 +13,74 @@
 <script src="config.js"></script>
 <script src="app.js" defer></script>
 <!-- Pixel da Meta / TikTok: cole aqui -->
+<style>
+body{background:var(--abismo)}
+.pn{padding:1.5rem 0 4rem}
+.pn h1{font-size:clamp(1.6rem,3vw,2.1rem);margin:0}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.barra .acoes{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.sub{color:var(--nevoa-2);font-size:.85rem}
+.bt{border:0;border-radius:999px;padding:.55rem 1rem;background:rgba(255,255,255,.08);color:var(--papel);font:700 .85rem var(--f-d);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+.bt:hover{background:rgba(255,255,255,.14)}.bt:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--leg);outline-offset:2px}
+.bt.leg{background:var(--leg);color:var(--tinta)}
+.login{max-width:420px;margin:3rem auto;background:var(--abismo-2);border:1px solid var(--linha);border-radius:var(--r);padding:2rem}
+.login h2{margin:0 0 .5rem;font-size:1.4rem}.login p{color:var(--nevoa-2);margin:0 0 1.2rem}
+.login form{display:flex;gap:.5rem}.login input{flex:1;min-width:0;padding:.75rem .9rem;border-radius:12px;border:0;font:inherit}
+.login .erro{color:var(--gancho);font-size:.9rem;margin-top:.8rem;min-height:1.2em}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-bottom:1rem}
+.kpis div{background:var(--abismo-2);border:1px solid var(--linha);border-radius:18px;padding:1rem 1.1rem}
+.kpis b{display:block;font:800 2rem/1.1 var(--f-d);color:var(--papel)}.kpis span{color:var(--nevoa-2);font-size:.85rem}
+.kpis .dest b{color:var(--leg)}
+.grade{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;margin-bottom:1rem}
+.card{background:var(--abismo-2);border:1px solid var(--linha);border-radius:var(--r);padding:1.2rem 1.3rem}
+.card h2{font-size:1.05rem;margin:0 0 .9rem;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.card h2 small{font:400 .8rem var(--f-t);color:var(--nevoa-2)}
+.funil{display:grid;gap:.55rem}
+.funil .lin{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:.7rem;font-size:.88rem}
+.funil .tr{height:26px;background:rgba(255,255,255,.06);border-radius:8px;overflow:hidden}
+.funil .tr i{display:block;height:100%;border-radius:8px;background:var(--ceu);min-width:4px;transition:width .5s var(--ease)}
+.funil .lin:nth-child(2) i{background:var(--leg)}.funil .lin:nth-child(3) i{background:#FF9F43}.funil .lin:nth-child(4) i{background:var(--verde)}
+.funil b{font-family:var(--f-d);text-align:right}
+.dias{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:.3rem}
+.dias div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.dias i{display:block;width:100%;background:var(--ceu);border-radius:5px 5px 2px 2px;min-height:2px}
+.dias .hj i{background:var(--leg)}.dias small{font-size:.62rem;color:var(--nevoa-2)}
+.origens{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.origens span{font-size:.8rem;background:rgba(255,255,255,.07);border-radius:999px;padding:.3rem .7rem}.origens b{font-family:var(--f-d)}
+.agora{margin-bottom:1rem;border-color:rgba(255,210,63,.45);background:linear-gradient(180deg,rgba(255,210,63,.08),var(--abismo-2) 60%)}
+.agora ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.agora li{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:rgba(255,255,255,.04);border-radius:14px;padding:.65rem .8rem}
+.agora li .q{flex:1;min-width:180px}.agora li .q b{font-family:var(--f-d)}.agora li .q div{color:var(--nevoa-2);font-size:.82rem}
+.vazio{color:var(--nevoa-2);font-size:.9rem;margin:0}
+.ferr{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1.2rem 0 .8rem}
+.ferr input[type=search]{flex:1;min-width:200px;padding:.6rem .9rem;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.06);color:var(--papel);font:inherit}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{border:0;border-radius:999px;padding:.45rem .85rem;background:rgba(255,255,255,.07);color:var(--papel);font:700 .8rem var(--f-d);cursor:pointer}
+.chip.on{background:var(--leg);color:var(--tinta)}.chip em{font-style:normal;opacity:.65;margin-left:.25rem}
+.tg{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--nevoa-2);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.7rem .55rem;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font:700 .75rem var(--f-d);color:var(--nevoa-2);letter-spacing:.02em}
+td .nm{font-weight:700}td .mt{color:var(--nevoa-2);font-size:.8rem;margin-top:.15rem}
+tr.ctt td{opacity:.6}
+.st{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-size:.74rem;font-weight:700;background:rgba(255,255,255,.12);white-space:nowrap}
+.st.comprou{background:var(--verde);color:#06351C}.st.clicou_comprar{background:var(--leg);color:var(--tinta)}.st.aula_gratis{background:var(--ceu);color:var(--tinta)}
+.st.gerou_boleto_pix,.st.abandonou_checkout,.st.pagamento_atrasado{background:#FF9F43;color:#3a1d00}.st.reembolsou,.st.cancelou,.st.boleto_expirou,.st.purchase_protest{background:var(--gancho);color:#fff}
+.prod{display:inline-block;font-size:.7rem;border:1px solid var(--linha);border-radius:999px;padding:.1rem .45rem;margin:.25rem .25rem 0 0;color:var(--nevoa)}
+.ac{display:flex;gap:.35rem;flex-wrap:wrap}
+.zap{font:700 .78rem var(--f-d);padding:.4rem .75rem;border-radius:999px;background:#25D366;color:#06351C;text-decoration:none;white-space:nowrap}
+.mk{font:700 .78rem var(--f-d);padding:.4rem .75rem;border-radius:999px;border:1px solid var(--linha);background:transparent;color:var(--papel);cursor:pointer;white-space:nowrap}
+.mk.on{background:rgba(46,204,138,.18);border-color:var(--verde);color:var(--verde)}
+details.hist summary{cursor:pointer;color:var(--nevoa-2);font-size:.78rem;margin-top:.3rem}
+details.hist ol{margin:.4rem 0 0;padding-left:1.1rem;color:var(--nevoa);font-size:.78rem}
+.rod{color:var(--nevoa-2);font-size:.8rem;margin-top:1.4rem}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.grade{grid-template-columns:1fr}}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}
+ table,thead,tbody,tr,td{display:block}thead{display:none}
+ tr{border:1px solid var(--linha);border-radius:16px;padding:.7rem;margin-bottom:.6rem;background:var(--abismo-2)}
+ td{border:0;padding:.25rem 0}.funil .lin{grid-template-columns:100px 1fr 36px}}
+@media(prefers-reduced-motion:reduce){.funil .tr i{transition:none}}
+</style>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><symbol id="ravi" viewBox="0 0 100 120">
@@ -24,53 +92,202 @@
 <circle cx="43" cy="50.8" r="1" fill="#fff"/><circle cx="61" cy="50.8" r="1" fill="#fff"/>
 <path d="M35 42 Q41 39 46 42 M54 42 Q59 39 65 42" stroke="#2A1E1A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M45 62 Q50 65 55 62" stroke="#8A4B2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 </symbol></svg>
-<style>
-.pn{padding:2rem 0 4rem}.pn .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
-.filtros{display:flex;gap:.5rem;flex-wrap:wrap}.filtros button{border:0;border-radius:999px;padding:.5rem 1rem;background:rgba(255,255,255,.08);color:var(--papel);font-family:var(--f-d);font-weight:700;cursor:pointer}
-.filtros button.on{background:var(--leg);color:var(--tinta)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}.kpis div{background:rgba(255,255,255,.05);border-radius:16px;padding:1.1rem}.kpis b{display:block;font-family:var(--f-d);font-size:2rem;color:var(--leg)}
-table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.75rem .6rem;border-bottom:1px solid var(--linha);vertical-align:middle}th{font-family:var(--f-d);color:var(--nevoa-2);font-size:.8rem}
-.st{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.1)}.st.comprou{background:var(--verde);color:#06351C}.st.clicou_comprar{background:var(--leg);color:var(--tinta)}.st.aula_gratis{background:var(--ceu);color:var(--tinta)}
-.acoes-l{display:flex;gap:.4rem;flex-wrap:wrap}.acoes-l a{font-size:.78rem;padding:.35rem .7rem;border-radius:999px;background:#25D366;color:#06351C;text-decoration:none;font-weight:700}
-.chave{display:flex;gap:.5rem}.chave input{padding:.6rem .8rem;border-radius:10px;border:0;font:inherit;min-width:220px}
-@media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}table{font-size:.8rem}.esc{display:none}}
-</style>
 <header class="topo-simples"><div class="wrap"><a class="marca" href="index.html"><span class="selo-r"><svg viewBox="0 0 100 120" width="34" style="margin-top:8px"><use href="#ravi"/></svg></span>Universo do Ravi</a></div></header>
 <main class="wrap pn">
- <div class="top"><h1 style="font-size:2rem;margin:0">Painel de leads</h1>
-  <form class="chave" id="fk"><input id="k" type="password" placeholder="Chave do painel" autocomplete="off"><button class="btn btn--sm">Carregar</button></form></div>
- <div class="kpis"><div><b id="k1">0</b>leads</div><div><b id="k2">0</b>clicaram em comprar</div><div><b id="k3">0</b>compraram</div><div><b id="k4">0%</b>conversão</div></div>
- <div class="filtros" id="fil"><button class="on" data-f="">Todos</button><button data-f="aula_gratis">Aula grátis</button><button data-f="clicou_comprar">Clicou em comprar</button><button data-f="comprou">Compraram</button></div>
- <div style="overflow:auto;margin-top:1rem"><table><thead><tr><th>Data</th><th>Nome</th><th class="esc">E-mail</th><th>WhatsApp</th><th>Etapa</th><th>Mensagem pronta</th></tr></thead><tbody id="tb"><tr><td colspan="6">Digite a chave e clique em Carregar.</td></tr></tbody></table></div>
- <p style="color:var(--nevoa-2);font-size:.85rem;margin-top:1.5rem">Os dados vêm da sua planilha do Google (veja funil/LEADS-GOOGLE-SHEETS.md). Sem planilha configurada, aparecem só os leads salvos neste navegador.</p>
+ <section id="tela-login" class="login" hidden>
+  <h2>Painel de leads</h2>
+  <p>Digite a chave do painel para ver seus leads e vendas.</p>
+  <form id="fk"><input id="k" type="password" placeholder="Chave do painel" autocomplete="current-password" aria-label="Chave do painel"><button class="bt leg">Entrar</button></form>
+  <div class="erro" id="erro-login" role="alert"></div>
+ </section>
+
+ <section id="tela-painel" hidden>
+  <div class="barra">
+   <div><h1>Painel de leads</h1><div class="sub" id="atualizado">Carregando…</div></div>
+   <div class="acoes">
+    <button class="bt" id="b-atualizar" type="button">Atualizar</button>
+    <button class="bt" id="b-csv" type="button">Baixar planilha (CSV)</button>
+    <button class="bt" id="b-sair" type="button">Sair</button>
+   </div>
+  </div>
+
+  <div class="kpis">
+   <div><b id="k-pessoas">0</b><span>pessoas</span></div>
+   <div><b id="k-hoje">0</b><span>novas nas últimas 24 h</span></div>
+   <div><b id="k-clicou">0</b><span>chegaram ao checkout</span></div>
+   <div class="dest"><b id="k-comprou">0</b><span>compraram o curso</span></div>
+   <div><b id="k-conv">0%</b><span>conversão</span></div>
+  </div>
+
+  <section class="card agora" aria-labelledby="t-agora">
+   <h2 id="t-agora">Fale agora <small>quem está mais perto de comprar e você ainda não chamou</small></h2>
+   <ul id="lista-agora"></ul>
+  </section>
+
+  <div class="grade">
+   <section class="card" aria-labelledby="t-funil">
+    <h2 id="t-funil">Funil <small id="funil-sub"></small></h2>
+    <div class="funil" id="funil"></div>
+    <div class="origens" id="prods"></div>
+   </section>
+   <section class="card" aria-labelledby="t-dias">
+    <h2 id="t-dias">Novas pessoas por dia <small>últimos 14 dias</small></h2>
+    <div class="dias" id="dias"></div>
+    <div class="origens" id="origens"></div>
+   </section>
+  </div>
+
+  <div class="ferr">
+   <input type="search" id="busca" placeholder="Buscar por nome, WhatsApp ou e-mail" aria-label="Buscar">
+   <label class="tg"><input type="checkbox" id="so-pendentes"> Só quem eu não chamei</label>
+   <label class="tg"><input type="checkbox" id="ver-testes"> Mostrar testes da Hotmart</label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por etapa"></div>
+
+  <div style="overflow:auto;margin-top:.8rem">
+   <table><thead><tr><th>Pessoa</th><th>Etapa atual</th><th>Origem</th><th>Última atividade</th><th>Ações</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+  <p class="rod">Os dados vêm da planilha do Google e atualizam sozinhos a cada 2 minutos. "Chamei" fica salvo só neste navegador.</p>
+ </section>
 </main>
 <script>
 (function(){
- const $=s=>document.querySelector(s); let dados=[], filtro='';
+ const $=s=>document.querySelector(s);
+ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ROT={aula_gratis:'Aula grátis',clicou_comprar:'Clicou em comprar',chamou_whatsapp:'Chamou no WhatsApp',abandonou_checkout:'Abandonou o checkout',gerou_boleto_pix:'Gerou Pix/boleto',pagamento_atrasado:'Pagamento atrasado',boleto_expirou:'Pix/boleto expirou',comprou:'Comprou',reembolsou:'Reembolsou',cancelou:'Cancelou',purchase_protest:'Reclamação'};
+ const IGNORA=new Set(['club_module_completed','order_fulfillment','update_subscription_charge_date','subscription_cancellation','teste']);
+ const QUENTE=['gerou_boleto_pix','abandonou_checkout','clicou_comprar','pagamento_atrasado','boleto_expirou'];
  const MSG={
   aula_gratis:n=>`Oi ${n}! Aqui é o Victor, do Universo do Ravi. Vi que você pegou a aula gratuita. Conseguiu assistir? Me conta qual história você quer transformar em série que eu te dou uma ideia de gancho.`,
   clicou_comprar:n=>`Oi ${n}! Aqui é o Victor, do Universo do Ravi. Vi que você começou a inscrição e não finalizou. Ficou alguma dúvida? Posso te ajudar por aqui mesmo.`,
-  comprou:n=>`Oi ${n}! Bem-vindo ao Universo do Ravi! 🎬 O acesso chega no seu e-mail pela Hotmart. Comece pela aula 1 hoje. Qualquer dúvida, é só me chamar aqui.`,
+  abandonou_checkout:n=>`Oi ${n}! Aqui é o Victor, do Universo do Ravi. Vi que você chegou até o pagamento e parou. Aconteceu algum problema? Se for o valor, dá para parcelar em até 12x e tem 7 dias de garantia.`,
+  gerou_boleto_pix:n=>`Oi ${n}! Aqui é o Victor, do Universo do Ravi. Seu Pix/boleto ainda está em aberto. Assim que pagar, o acesso chega no seu e-mail. Se der algum problema, me chama.`,
+  pagamento_atrasado:n=>`Oi ${n}! Aqui é o Victor, do Universo do Ravi. Vi que o pagamento não foi confirmado. Quer que eu te ajude a tentar de novo?`,
+  boleto_expirou:n=>`Oi ${n}! Aqui é o Victor, do Universo do Ravi. Seu Pix/boleto expirou. Se ainda quiser entrar, te mando o link de novo. Quer?`,
+  comprou:n=>`Oi ${n}! Bem-vindo ao Universo do Ravi! 🎬 O acesso chega no seu e-mail pela Hotmart (olha o spam também). Comece pela aula 1 hoje. Qualquer dúvida, é só me chamar aqui.`,
+  reembolsou:n=>`Oi ${n}. Vi que você pediu o reembolso, já está tudo certo pela Hotmart. Posso te perguntar o que faltou? Sua resposta me ajuda a melhorar o curso.`,
   chamou_whatsapp:n=>`Oi ${n}! Aqui é o Victor. Recebi seu contato sobre o Universo do Ravi. Qual a sua dúvida?`};
- function zap(w,m){const n=String(w||'').replace(/\D/g,''); return 'https://wa.me/'+(n.startsWith('55')?n:'55'+n)+'?text='+encodeURIComponent(m);}
- function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ let bruto=[], pessoas=[], filtro='', timer=null;
+ const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+ let chamados=LS.get('ravi_chamados',{});
+
+ const dig=w=>String(w||'').replace(/\D/g,'');
+ const zap=(w,m)=>{const n=dig(w);return 'https://wa.me/'+(n.startsWith('55')?n:'55'+n)+'?text='+encodeURIComponent(m)};
+ const fone=w=>{let n=dig(w);if(n.startsWith('55')&&n.length>11)n=n.slice(2);return n.length===11?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`:n.length===10?`(${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}`:n};
+ const dt=s=>{const d=new Date(s);return isNaN(d)?null:d};
+ const quando=d=>{if(!d)return '';const m=Math.round((Date.now()-d)/60000);if(m<1)return 'agora';if(m<60)return `há ${m} min`;const h=Math.round(m/60);if(h<24)return `há ${h} h`;const dd=Math.round(h/24);return dd===1?'ontem':`há ${dd} dias`};
+ const dataBR=d=>d?d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+ const origemDe=l=>{const u=(l.utm_source||'').toLowerCase();if(/tiktok|tt/.test(u))return 'TikTok';if(/insta|ig/.test(u))return 'Instagram';if(/you|yt|shorts/.test(u))return 'YouTube';if(/face|fb/.test(u))return 'Facebook';if(/kwai/.test(u))return 'Kwai';if(u)return u;if(String(l.origem).startsWith('hotmart'))return 'Hotmart';return 'Direto'};
+ const produto=l=>{const o=String(l.origem||'');if(!o.startsWith('hotmart'))return '';if(/Monetiza: a primeira/i.test(o))return 'Ravi Monetiza';if(/Monetiza: o guia/i.test(o))return 'E-book';if(/Pack/i.test(o))return 'Pack de premissas';if(/Revis/i.test(o))return 'Revisão';if(/Universo do Ravi/i.test(o))return 'Curso';return o.replace(/^hotmart:\s*/,'')||'Hotmart'};
+ const teste=l=>l.etapa==='teste'||/test postback|Product name com|^hotmart:\s*$/i.test(l.origem||'');
+
+ function agrupar(){
+  const verT=$('#ver-testes').checked, mapa=new Map();
+  bruto.forEach(l=>{
+   if(IGNORA.has(l.etapa)&&!verT)return; if(!verT&&teste(l))return;
+   const w=dig(l.whatsapp).slice(-11), e=String(l.email||'').toLowerCase().trim();
+   const chave=w||e||('x'+Math.random()); const d=dt(l.data);
+   if(!mapa.has(chave))mapa.set(chave,{chave,nome:'',email:'',whatsapp:'',origem:'',eventos:[],produtos:new Set()});
+   const p=mapa.get(chave); p.eventos.push({...l,d});
+   if(l.nome&&!p.nome)p.nome=l.nome; if(e&&!p.email)p.email=l.email; if(w&&!p.whatsapp)p.whatsapp=l.whatsapp;
+   const o=origemDe(l); if(o!=='Hotmart'&&(!p.origem||p.origem==='Direto'))p.origem=o; if(!p.origem)p.origem=o;
+  });
+  pessoas=[...mapa.values()].map(p=>{
+   p.eventos.sort((a,b)=>(a.d||0)-(b.d||0));
+   p.ultima=p.eventos[p.eventos.length-1].d; p.primeira=p.eventos[0].d;
+   let st=p.eventos[p.eventos.length-1].etapa, comprou=false;
+   p.eventos.forEach(ev=>{if(ev.etapa==='comprou'){comprou=true;const pr=produto(ev);if(pr)p.produtos.add(pr)}if(ev.etapa==='reembolsou'||ev.etapa==='cancelou')comprou=false});
+   if(comprou&&!['reembolsou','cancelou'].includes(st))st='comprou';
+   p.etapa=st; p.curso=[...p.produtos].includes('Curso')||(comprou&&!p.produtos.size);
+   return p;
+  }).sort((a,b)=>(b.ultima||0)-(a.ultima||0));
+ }
+
  function render(){
-  const L=dados.filter(d=>!filtro||d.etapa===filtro);
-  const pessoas=new Set(dados.map(d=>d.email||d.whatsapp)); const cl=new Set(dados.filter(d=>d.etapa==='clicou_comprar').map(d=>d.email)); const co=new Set(dados.filter(d=>d.etapa==='comprou').map(d=>d.email));
-  $('#k1').textContent=pessoas.size; $('#k2').textContent=cl.size; $('#k3').textContent=co.size; $('#k4').textContent=pessoas.size?Math.round(co.size/pessoas.size*100)+'%':'0%';
-  $('#tb').innerHTML=L.length?L.slice().reverse().map(d=>{const n=(d.nome||'').split(' ')[0]||'tudo bem'; const m=(MSG[d.etapa]||MSG.chamou_whatsapp)(n);
-   return `<tr><td>${esc((d.data||'').slice(0,16).replace('T',' '))}</td><td>${esc(d.nome)}</td><td class="esc">${esc(d.email)}</td><td>${esc(d.whatsapp)}</td><td><span class="st ${esc(String(d.etapa||'').replace(/[^a-z_]/g,''))}">${esc((d.etapa||'').replace('_',' '))}</span></td><td class="acoes-l">${d.whatsapp?`<a href="${esc(zap(d.whatsapp,m))}" target="_blank" rel="noopener">Enviar no WhatsApp</a>`:''}</td></tr>`}).join(''):'<tr><td colspan="6">Nenhum lead ainda.</td></tr>';
+  agrupar();
+  const agora=Date.now(), dia=86400000;
+  const n=pessoas.length, hoje=pessoas.filter(p=>p.primeira&&agora-p.primeira<dia).length;
+  const passou=et=>pessoas.filter(p=>p.eventos.some(e=>et.includes(e.etapa))).length;
+  const clic=passou(['clicou_comprar','abandonou_checkout','gerou_boleto_pix','comprou','pagamento_atrasado','boleto_expirou']);
+  const curso=pessoas.filter(p=>p.curso&&p.etapa==='comprou').length;
+  $('#k-pessoas').textContent=n; $('#k-hoje').textContent=hoje; $('#k-clicou').textContent=clic; $('#k-comprou').textContent=curso;
+  $('#k-conv').textContent=n?(Math.round(curso/n*1000)/10).toString().replace('.',',')+'%':'0%';
+
+  // Fale agora
+  const qt=pessoas.filter(p=>QUENTE.includes(p.etapa)&&!chamados[p.chave]&&p.whatsapp).slice(0,6);
+  $('#lista-agora').innerHTML=qt.length?qt.map(p=>{const nm=(p.nome||'').split(' ')[0]||'tudo bem';return `<li><div class="q"><b>${esc(p.nome||'Sem nome')}</b> <span class="st ${esc(p.etapa)}">${esc(ROT[p.etapa]||p.etapa)}</span><div>${esc(fone(p.whatsapp))} · ${esc(quando(p.ultima))} · ${esc(p.origem)}</div></div><div class="ac"><a class="zap" target="_blank" rel="noopener" data-ch="${esc(p.chave)}" href="${esc(zap(p.whatsapp,(MSG[p.etapa]||MSG.chamou_whatsapp)(nm)))}">Chamar no WhatsApp</a></div></li>`}).join(''):'<li><p class="vazio">Ninguém esperando contato agora. Bom trabalho!</p></li>';
+
+  // Funil
+  const f=[['Aula grátis',passou(['aula_gratis'])||n],['Chegou ao checkout',clic],['Gerou Pix/boleto',passou(['gerou_boleto_pix'])],['Comprou o curso',curso]];
+  const mx=Math.max(1,...f.map(x=>x[1]));
+  $('#funil').innerHTML=f.map(([r,v])=>`<div class="lin"><span>${r}</span><div class="tr"><i style="width:${Math.round(v/mx*100)}%"></i></div><b>${v}</b></div>`).join('');
+  $('#funil-sub').textContent='pessoas que passaram por cada etapa';
+  const pc={}; pessoas.forEach(p=>{if(p.etapa==='comprou')p.produtos.forEach(x=>pc[x]=(pc[x]||0)+1)});
+  $('#prods').innerHTML=Object.keys(pc).length?Object.entries(pc).map(([k,v])=>`<span>${esc(k)}: <b>${v}</b></span>`).join(''):'<span>Nenhuma venda ainda</span>';
+
+  // Dias
+  const base=new Date();base.setHours(0,0,0,0); const cont=Array(14).fill(0);
+  pessoas.forEach(p=>{if(!p.primeira)return;const d=new Date(p.primeira);d.setHours(0,0,0,0);const i=13-Math.round((base-d)/dia);if(i>=0&&i<14)cont[i]++});
+  const mxd=Math.max(1,...cont);
+  $('#dias').innerHTML=cont.map((v,i)=>{const d=new Date(base-(13-i)*dia);return `<div class="${i===13?'hj':''}" title="${d.toLocaleDateString('pt-BR')}: ${v}"><small>${v||''}</small><i style="height:${Math.round(v/mxd*100)}%"></i><small>${i===13?'hoje':d.getDate()}</small></div>`}).join('');
+  const oc={}; pessoas.forEach(p=>oc[p.origem]=(oc[p.origem]||0)+1);
+  $('#origens').innerHTML=Object.entries(oc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${esc(k)}: <b>${v}</b></span>`).join('');
+
+  // Chips
+  const ce={}; pessoas.forEach(p=>ce[p.etapa]=(ce[p.etapa]||0)+1);
+  const ordem=['comprou','gerou_boleto_pix','abandonou_checkout','clicou_comprar','chamou_whatsapp','aula_gratis','pagamento_atrasado','boleto_expirou','reembolsou','cancelou','purchase_protest'];
+  const ets=Object.keys(ce).sort((a,b)=>(ordem.indexOf(a)+99)%99-(ordem.indexOf(b)+99)%99);
+  if(filtro&&!ce[filtro])filtro='';
+  $('#chips').innerHTML=`<button class="chip ${filtro?'':'on'}" data-f="">Todos<em>${n}</em></button>`+ets.map(e=>`<button class="chip ${filtro===e?'on':''}" data-f="${esc(e)}">${esc(ROT[e]||e)}<em>${ce[e]}</em></button>`).join('');
+
+  tabela();
  }
- async function carregar(){
-  const k=$('#k').value.trim(); try{localStorage.setItem('ravi_chave',k)}catch(e){}
-  if(window.RAVI&&RAVI.endpointLeads&&k){ try{ const r=await fetch(RAVI.endpointLeads+'?chave='+encodeURIComponent(k)); const j=await r.json(); if(j.erro){$('#tb').innerHTML='<tr><td colspan="6">'+esc(j.erro)+'</td></tr>';return;} dados=j.leads||[]; }catch(e){ $('#tb').innerHTML='<tr><td colspan="6">Não consegui ler a planilha. Confira o endereço em config.js e a chave.</td></tr>'; return; } }
-  else { try{dados=JSON.parse(localStorage.getItem('ravi_leads')||'[]')}catch(e){dados=[]} }
-  render();
+
+ function tabela(){
+  const q=$('#busca').value.trim().toLowerCase(), qd=dig(q), so=$('#so-pendentes').checked;
+  const L=pessoas.filter(p=>(!filtro||p.etapa===filtro)&&(!so||!chamados[p.chave])&&(!q||String(p.nome).toLowerCase().includes(q)||String(p.email).toLowerCase().includes(q)||(qd&&dig(p.whatsapp).includes(qd))));
+  $('#tb').innerHTML=L.length?L.map(p=>{
+   const nm=(p.nome||'').split(' ')[0]||'tudo bem', ch=chamados[p.chave];
+   const hist=p.eventos.slice().reverse().map(e=>`<li>${esc(dataBR(e.d))} · ${esc(ROT[e.etapa]||e.etapa)}${produto(e)?' · '+esc(produto(e)):''}</li>`).join('');
+   return `<tr class="${ch?'ctt':''}"><td><div class="nm">${esc(p.nome||'Sem nome')}</div><div class="mt">${esc(fone(p.whatsapp))}${p.email?' · '+esc(p.email):''}</div>${[...p.produtos].map(x=>`<span class="prod">${esc(x)}</span>`).join('')}</td>
+    <td><span class="st ${esc(p.etapa)}">${esc(ROT[p.etapa]||p.etapa)}</span>${p.eventos.length>1?`<details class="hist"><summary>${p.eventos.length} registros</summary><ol>${hist}</ol></details>`:''}</td>
+    <td>${esc(p.origem)}</td>
+    <td>${esc(quando(p.ultima))}<div class="mt">${esc(dataBR(p.ultima))}</div></td>
+    <td><div class="ac">${p.whatsapp?`<a class="zap" target="_blank" rel="noopener" data-ch="${esc(p.chave)}" href="${esc(zap(p.whatsapp,(MSG[p.etapa]||MSG.chamou_whatsapp)(nm)))}">WhatsApp</a>`:''}<button class="mk ${ch?'on':''}" type="button" data-mk="${esc(p.chave)}">${ch?'Chamei '+esc(new Date(ch).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})):'Marcar como chamei'}</button></div></td></tr>`}).join(''):'<tr><td colspan="5"><p class="vazio">Nenhuma pessoa com esse filtro.</p></td></tr>';
  }
- $('#fk').onsubmit=e=>{e.preventDefault();carregar()};
- document.querySelectorAll('#fil button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fil button').forEach(x=>x.classList.remove('on'));b.classList.add('on');filtro=b.dataset.f;render();});
- try{$('#k').value=localStorage.getItem('ravi_chave')||''}catch(e){}
- carregar();
+
+ function marcar(c,forcar){ if(chamados[c]&&!forcar)delete chamados[c]; else chamados[c]=Date.now(); LS.set('ravi_chamados',chamados); render(); }
+
+ async function carregar(silencioso){
+  const k=LS.get('ravi_chave_v2','');
+  if(!k){mostra('login');return}
+  if(!(window.RAVI&&RAVI.endpointLeads)){mostra('login');$('#erro-login').textContent='Endereço da planilha não configurado em config.js.';return}
+  if(!silencioso)$('#atualizado').textContent='Carregando…';
+  try{
+   const r=await fetch(RAVI.endpointLeads+'?chave='+encodeURIComponent(k),{cache:'no-store'}); const j=await r.json();
+   if(j.erro){LS.set('ravi_chave_v2','');mostra('login');$('#erro-login').textContent='Chave errada. Confira e tente de novo.';return}
+   bruto=j.leads||[]; mostra('painel'); render();
+   $('#atualizado').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){ if(!bruto.length){mostra('login');$('#erro-login').textContent='Não consegui ler a planilha agora. Confira sua internet e tente de novo.'} else $('#atualizado').textContent='Sem conexão, mostrando os últimos dados'; }
+ }
+ function mostra(t){$('#tela-login').hidden=t!=='login';$('#tela-painel').hidden=t!=='painel'; if(t==='login')setTimeout(()=>$('#k').focus(),50)}
+
+ function csv(){
+  const lin=[['nome','whatsapp','email','etapa','origem','produtos','primeiro contato','ultima atividade','chamei em']];
+  pessoas.forEach(p=>lin.push([p.nome,fone(p.whatsapp),p.email,ROT[p.etapa]||p.etapa,p.origem,[...p.produtos].join(' + '),dataBR(p.primeira),dataBR(p.ultima),chamados[p.chave]?new Date(chamados[p.chave]).toLocaleDateString('pt-BR'):'']));
+  const t=lin.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv;charset=utf-8'}));a.download='leads-universo-do-ravi-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ }
+
+ $('#fk').onsubmit=e=>{e.preventDefault();const k=$('#k').value.trim();if(!k)return;LS.set('ravi_chave_v2',k);$('#erro-login').textContent='';$('#k').value='';carregar()};
+ $('#b-atualizar').onclick=()=>carregar();
+ $('#b-csv').onclick=csv;
+ $('#b-sair').onclick=()=>{LS.set('ravi_chave_v2','');bruto=[];pessoas=[];mostra('login')};
+ $('#busca').oninput=tabela; $('#so-pendentes').onchange=tabela; $('#ver-testes').onchange=render;
+ $('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;render()};
+ document.addEventListener('click',e=>{const m=e.target.closest('[data-mk]');if(m){marcar(m.dataset.mk);return}const z=e.target.closest('a.zap[data-ch]');if(z&&!chamados[z.dataset.ch])setTimeout(()=>marcar(z.dataset.ch,true),300)});
+ try{localStorage.removeItem('ravi_chave')}catch(e){}
+ carregar(); timer=setInterval(()=>{if(!document.hidden&&!$('#tela-painel').hidden)carregar(true)},120000);
 })();
 </script>
 </body></html>
