@@ -22,7 +22,7 @@ body{background:var(--abismo)}
 .sub{color:var(--nevoa-2);font-size:.85rem}
 .bt{border:0;border-radius:999px;padding:.55rem 1rem;background:rgba(255,255,255,.08);color:var(--papel);font:700 .85rem var(--f-d);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
 .bt:hover{background:rgba(255,255,255,.14)}.bt:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--leg);outline-offset:2px}
-.bt.leg{background:var(--leg);color:var(--tinta)}
+.bt.amarelo{background:var(--leg);color:var(--tinta);text-transform:none;-webkit-text-stroke:0;text-shadow:none}.bt.amarelo:hover{background:#ffdc66}
 .login{max-width:420px;margin:3rem auto;background:var(--abismo-2);border:1px solid var(--linha);border-radius:var(--r);padding:2rem}
 .login h2{margin:0 0 .5rem;font-size:1.4rem}.login p{color:var(--nevoa-2);margin:0 0 1.2rem}
 .login form{display:flex;gap:.5rem}.login input{flex:1;min-width:0;padding:.75rem .9rem;border-radius:12px;border:0;font:inherit}
@@ -80,6 +80,13 @@ details.hist ol{margin:.4rem 0 0;padding-left:1.1rem;color:var(--nevoa);font-siz
  tr{border:1px solid var(--linha);border-radius:16px;padding:.7rem;margin-bottom:.6rem;background:var(--abismo-2)}
  td{border:0;padding:.25rem 0}.funil .lin{grid-template-columns:100px 1fr 36px}}
 @media(prefers-reduced-motion:reduce){.funil .tr i{transition:none}}
+.dlg{border:1px solid var(--linha);border-radius:var(--r);background:var(--abismo-2);color:var(--papel);padding:1.6rem;max-width:420px;width:calc(100% - 2rem)}
+.dlg::backdrop{background:rgba(5,6,20,.7)}
+.dlg h2{margin:0 0 .4rem;font-size:1.3rem}.dlg p{color:var(--nevoa-2);margin:0 0 1rem;font-size:.92rem}
+.dlg label{display:block;font-size:.85rem;color:var(--nevoa);margin:.7rem 0 .3rem}
+.dlg input{width:100%;padding:.7rem .85rem;border-radius:12px;border:0;font:inherit}
+.dlg .bts{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1.2rem}
+.dlg .msg{font-size:.88rem;margin-top:.8rem;min-height:1.2em}.dlg .msg.ok{color:var(--verde)}.dlg .msg.er{color:var(--gancho)}
 </style>
 </head>
 <body>
@@ -97,7 +104,7 @@ details.hist ol{margin:.4rem 0 0;padding-left:1.1rem;color:var(--nevoa);font-siz
  <section id="tela-login" class="login" hidden>
   <h2>Painel de leads</h2>
   <p>Digite a chave do painel para ver seus leads e vendas.</p>
-  <form id="fk"><input id="k" type="password" placeholder="Chave do painel" autocomplete="current-password" aria-label="Chave do painel"><button class="bt leg">Entrar</button></form>
+  <form id="fk"><input id="k" type="password" placeholder="Chave do painel" autocomplete="current-password" aria-label="Chave do painel"><button class="bt amarelo">Entrar</button></form>
   <div class="erro" id="erro-login" role="alert"></div>
  </section>
 
@@ -107,6 +114,7 @@ details.hist ol{margin:.4rem 0 0;padding-left:1.1rem;color:var(--nevoa);font-siz
    <div class="acoes">
     <button class="bt" id="b-atualizar" type="button">Atualizar</button>
     <button class="bt" id="b-csv" type="button">Baixar planilha (CSV)</button>
+    <button class="bt" id="b-trocar" type="button">Trocar chave</button>
     <button class="bt" id="b-sair" type="button">Sair</button>
    </div>
   </div>
@@ -150,6 +158,16 @@ details.hist ol{margin:.4rem 0 0;padding-left:1.1rem;color:var(--nevoa);font-siz
   <p class="rod">Os dados vêm da planilha do Google e atualizam sozinhos a cada 2 minutos. "Chamei" fica salvo só neste navegador.</p>
  </section>
 </main>
+<dialog class="dlg" id="dlg-chave" aria-labelledby="t-chave">
+ <form id="f-chave" method="dialog">
+  <h2 id="t-chave">Trocar a chave do painel</h2>
+  <p>Escolha uma chave que só você saiba, com pelo menos 10 caracteres. Ela passa a valer na hora, em qualquer aparelho.</p>
+  <label for="c-nova">Nova chave</label><input id="c-nova" type="password" autocomplete="new-password" minlength="10" required>
+  <label for="c-conf">Repita a nova chave</label><input id="c-conf" type="password" autocomplete="new-password" minlength="10" required>
+  <div class="msg" id="c-msg" role="status"></div>
+  <div class="bts"><button class="bt" type="button" id="c-cancelar">Cancelar</button><button class="bt amarelo" type="submit" id="c-salvar">Salvar nova chave</button></div>
+ </form>
+</dialog>
 <script>
 (function(){
  const $=s=>document.querySelector(s);
@@ -265,7 +283,7 @@ details.hist ol{margin:.4rem 0 0;padding-left:1.1rem;color:var(--nevoa);font-siz
   if(!silencioso)$('#atualizado').textContent='Carregando…';
   try{
    const r=await fetch(RAVI.endpointLeads+'?chave='+encodeURIComponent(k),{cache:'no-store'}); const j=await r.json();
-   if(j.erro){LS.set('ravi_chave_v2','');mostra('login');$('#erro-login').textContent='Chave errada. Confira e tente de novo.';return}
+   if(j.erro){LS.set('ravi_chave_v2','');mostra('login');$('#erro-login').textContent=/tentativas/i.test(j.erro)?j.erro:'Chave errada. Confira e tente de novo.';return}
    bruto=j.leads||[]; mostra('painel'); render();
    $('#atualizado').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   }catch(e){ if(!bruto.length){mostra('login');$('#erro-login').textContent='Não consegui ler a planilha agora. Confira sua internet e tente de novo.'} else $('#atualizado').textContent='Sem conexão, mostrando os últimos dados'; }
@@ -287,6 +305,22 @@ details.hist ol{margin:.4rem 0 0;padding-left:1.1rem;color:var(--nevoa);font-siz
  $('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;render()};
  document.addEventListener('click',e=>{const m=e.target.closest('[data-mk]');if(m){marcar(m.dataset.mk);return}const z=e.target.closest('a.zap[data-ch]');if(z&&!chamados[z.dataset.ch])setTimeout(()=>marcar(z.dataset.ch,true),300)});
  try{localStorage.removeItem('ravi_chave')}catch(e){}
+ const dlg=$('#dlg-chave');
+ $('#b-trocar').onclick=()=>{$('#c-nova').value='';$('#c-conf').value='';$('#c-msg').textContent='';$('#c-msg').className='msg';dlg.showModal();$('#c-nova').focus()};
+ $('#c-cancelar').onclick=()=>dlg.close();
+ $('#f-chave').onsubmit=async e=>{
+  e.preventDefault(); const n=$('#c-nova').value, c=$('#c-conf').value, m=$('#c-msg');
+  if(n.length<10){m.className='msg er';m.textContent='Use pelo menos 10 caracteres.';return}
+  if(n!==c){m.className='msg er';m.textContent='As duas chaves não são iguais.';return}
+  m.className='msg';m.textContent='Salvando…'; $('#c-salvar').disabled=true;
+  try{
+   const r=await fetch(RAVI.endpointLeads,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'trocar_chave',chave:LS.get('ravi_chave_v2',''),nova:n})});
+   const j=await r.json();
+   if(j.ok){LS.set('ravi_chave_v2',n);m.className='msg ok';m.textContent='Pronto! A nova chave já está valendo.';setTimeout(()=>dlg.close(),1500)}
+   else{m.className='msg er';m.textContent=j.erro||'Não consegui trocar. Tente de novo.'}
+  }catch(x){m.className='msg er';m.textContent='Não consegui falar com a planilha. Confira a internet e tente de novo.'}
+  $('#c-salvar').disabled=false;
+ };
  carregar(); timer=setInterval(()=>{if(!document.hidden&&!$('#tela-painel').hidden)carregar(true)},120000);
 })();
 </script>
