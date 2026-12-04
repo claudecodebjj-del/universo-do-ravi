@@ -53,16 +53,17 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
   comprou:n=>`Oi ${n}! Bem-vindo ao Universo do Ravi! 🎬 O acesso chega no seu e-mail pela Hotmart. Comece pela aula 1 hoje. Qualquer dúvida, é só me chamar aqui.`,
   chamou_whatsapp:n=>`Oi ${n}! Aqui é o Victor. Recebi seu contato sobre o Universo do Ravi. Qual a sua dúvida?`};
  function zap(w,m){const n=String(w||'').replace(/\D/g,''); return 'https://wa.me/'+(n.startsWith('55')?n:'55'+n)+'?text='+encodeURIComponent(m);}
+ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function render(){
   const L=dados.filter(d=>!filtro||d.etapa===filtro);
   const pessoas=new Set(dados.map(d=>d.email||d.whatsapp)); const cl=new Set(dados.filter(d=>d.etapa==='clicou_comprar').map(d=>d.email)); const co=new Set(dados.filter(d=>d.etapa==='comprou').map(d=>d.email));
   $('#k1').textContent=pessoas.size; $('#k2').textContent=cl.size; $('#k3').textContent=co.size; $('#k4').textContent=pessoas.size?Math.round(co.size/pessoas.size*100)+'%':'0%';
   $('#tb').innerHTML=L.length?L.slice().reverse().map(d=>{const n=(d.nome||'').split(' ')[0]||'tudo bem'; const m=(MSG[d.etapa]||MSG.chamou_whatsapp)(n);
-   return `<tr><td>${(d.data||'').slice(0,16).replace('T',' ')}</td><td>${d.nome||''}</td><td class="esc">${d.email||''}</td><td>${d.whatsapp||''}</td><td><span class="st ${d.etapa}">${(d.etapa||'').replace('_',' ')}</span></td><td class="acoes-l">${d.whatsapp?`<a href="${zap(d.whatsapp,m)}" target="_blank" rel="noopener">Enviar no WhatsApp</a>`:''}</td></tr>`}).join(''):'<tr><td colspan="6">Nenhum lead ainda.</td></tr>';
+   return `<tr><td>${esc((d.data||'').slice(0,16).replace('T',' '))}</td><td>${esc(d.nome)}</td><td class="esc">${esc(d.email)}</td><td>${esc(d.whatsapp)}</td><td><span class="st ${esc(String(d.etapa||'').replace(/[^a-z_]/g,''))}">${esc((d.etapa||'').replace('_',' '))}</span></td><td class="acoes-l">${d.whatsapp?`<a href="${esc(zap(d.whatsapp,m))}" target="_blank" rel="noopener">Enviar no WhatsApp</a>`:''}</td></tr>`}).join(''):'<tr><td colspan="6">Nenhum lead ainda.</td></tr>';
  }
  async function carregar(){
   const k=$('#k').value.trim(); try{localStorage.setItem('ravi_chave',k)}catch(e){}
-  if(window.RAVI&&RAVI.endpointLeads&&k){ try{ const r=await fetch(RAVI.endpointLeads+'?chave='+encodeURIComponent(k)); const j=await r.json(); if(j.erro){$('#tb').innerHTML='<tr><td colspan="6">'+j.erro+'</td></tr>';return;} dados=j.leads||[]; }catch(e){ $('#tb').innerHTML='<tr><td colspan="6">Não consegui ler a planilha. Confira o endereço em config.js e a chave.</td></tr>'; return; } }
+  if(window.RAVI&&RAVI.endpointLeads&&k){ try{ const r=await fetch(RAVI.endpointLeads+'?chave='+encodeURIComponent(k)); const j=await r.json(); if(j.erro){$('#tb').innerHTML='<tr><td colspan="6">'+esc(j.erro)+'</td></tr>';return;} dados=j.leads||[]; }catch(e){ $('#tb').innerHTML='<tr><td colspan="6">Não consegui ler a planilha. Confira o endereço em config.js e a chave.</td></tr>'; return; } }
   else { try{dados=JSON.parse(localStorage.getItem('ravi_leads')||'[]')}catch(e){dados=[]} }
   render();
  }
